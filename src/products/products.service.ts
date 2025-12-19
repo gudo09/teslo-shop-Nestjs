@@ -10,9 +10,11 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
 import { validate as isUUID } from 'uuid';
 
-import { Product, ProductImage } from './entities';
-import { CreateProductDto, UpdateProductDto } from './dto';
-import { PaginationDto } from 'src/common/dtos/pagination.dto';
+import { Product } from '@entities/product.entity';
+import { ProductImage } from '@entities/product-image.entity';
+import { CreateProductDto } from '@dtos/create-product.dto';
+import { UpdateProductDto } from '@dtos/update-product.dto';
+import { PaginationDto } from '@dtos/pagination.dto';
 
 @Injectable()
 export class ProductsService {
@@ -131,6 +133,7 @@ export class ProductsService {
     await queryRunner.startTransaction();
 
     try {
+      // Query para eliminar las imagenes anteriores y luego insertar las nuevas
       if (images) {
         await queryRunner.manager.delete(ProductImage, { product: { id } });
 
@@ -146,6 +149,7 @@ export class ProductsService {
       await queryRunner.release();
       return this.findOnePlain(id);
     } catch (error) {
+      // Si hay error, hago rollback y libero el queryRunner
       await queryRunner.rollbackTransaction();
       await queryRunner.release();
 
@@ -164,7 +168,7 @@ export class ProductsService {
     return deletedProduct;
   }
 
-  private handleDBExceptions(error: any) {
+  private handleDBExceptions(error: unknown) {
     if (error instanceof Error) {
       if ('code' in error && 'detail' in error)
         if (error.code === '23505') throw new BadRequestException(error.detail);

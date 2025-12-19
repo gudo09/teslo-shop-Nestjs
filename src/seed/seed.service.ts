@@ -1,26 +1,28 @@
 import { Injectable } from '@nestjs/common';
-import { CreateSeedDto } from './dto/create-seed.dto';
-import { UpdateSeedDto } from './dto/update-seed.dto';
+import { ProductsService } from '@products/products.service';
+import { initialData } from '@seed/data/seed-data';
+import { CreateProductDto } from '@dtos/create-product.dto';
 
 @Injectable()
 export class SeedService {
-  create(createSeedDto: CreateSeedDto) {
-    return 'This action adds a new seed';
+  constructor(private readonly productsService: ProductsService) {}
+  async runSeed() {
+    await this.insertNewProducts();
+    return `Seed executed`;
   }
 
-  findAll() {
-    return `This action returns all seed`;
-  }
+  private async insertNewProducts() {
+    await this.productsService.deleteAllProducts();
 
-  findOne(id: number) {
-    return `This action returns a #${id} seed`;
-  }
+    const initialProducts = initialData.products;
+    const insertPromises: Promise<CreateProductDto | undefined>[] = [];
 
-  update(id: number, updateSeedDto: UpdateSeedDto) {
-    return `This action updates a #${id} seed`;
-  }
+    initialProducts.forEach((product) =>
+      insertPromises.push(this.productsService.create(product)),
+    );
 
-  remove(id: number) {
-    return `This action removes a #${id} seed`;
+    await Promise.all(insertPromises);
+
+    return true;
   }
 }

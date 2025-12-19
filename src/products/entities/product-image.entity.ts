@@ -1,5 +1,5 @@
 import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { Product } from './';
+import { Product } from '@entities/product.entity';
 
 //Uso funciones nombradas para hacer el codigo mas legible
 const getProductEntity = () => Product;

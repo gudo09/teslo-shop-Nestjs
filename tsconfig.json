@@ -10,6 +10,17 @@
     "sourceMap": true,
     "outDir": "./dist",
     "baseUrl": "./",
+    "paths": {
+      "@src/*": ["src/*"],
+      "@config/*": ["src/config/*"],
+      "@common/*": ["src/common/*"],
+      "@products/*": ["src/products/*"],
+      "@users/*": ["src/users/*"],
+      "@seed/*": ["src/seed/*"],
+      "@test/*": ["src/test/*"],
+      "@dtos/*": ["src/common/dtos/*", "src/products/dto/*"],
+      "@entities/*": ["src/products/entities/*"]
+    },
     "incremental": true,
     "skipLibCheck": true,
     "strictNullChecks": true,

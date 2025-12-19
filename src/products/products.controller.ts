@@ -9,9 +9,10 @@ import {
   ParseUUIDPipe,
   Query,
 } from '@nestjs/common';
-import { ProductsService } from './products.service';
-import { CreateProductDto, UpdateProductDto } from './dto';
-import { PaginationDto } from 'src/common/dtos/pagination.dto';
+import { ProductsService } from '@products/products.service';
+import { CreateProductDto } from '@dtos/create-product.dto';
+import { UpdateProductDto } from '@dtos/update-product.dto';
+import { PaginationDto } from '@dtos/pagination.dto';
 
 @Controller('products')
 export class ProductsController {

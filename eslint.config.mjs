@@ -24,6 +24,7 @@ export default tseslint.config(
       },
     },
   },
+  // 🔹 Reglas globales
   {
     rules: {
       '@typescript-eslint/no-explicit-any': 'off',
@@ -31,5 +32,15 @@ export default tseslint.config(
       '@typescript-eslint/no-unsafe-argument': 'warn',
     },
   },
+  // 🔥 Override SOLO para entidades TypeORM
+  {
+    files: ['**/*.entity.ts'],
+    rules: {
+      '@typescript-eslint/no-var-requires': 'off',
+      '@typescript-eslint/no-unsafe-member-access': 'off',
+      '@typescript-eslint/no-unsafe-assignment': 'off',
+      '@typescript-eslint/no-unsafe-return': 'off',
+      '@typescript-eslint/no-require-imports': 'off',
+    },
+  },
 );
-
