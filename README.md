@@ -27,16 +27,19 @@
 
 2. Copiar y duplicar `.env.template`. Luego renombrarlo a `.env.development` y completar los campos requeridos
 
-3. Instalar dependencias con el gestor de dependencias que uses (npm, yarn, etc.). Yo uso y recomiendo bun:
+3. Instalar dependencias con el gestor de dependencias que uses (npm, yarn, etc.).
 ```
-bun install
+npm install
 ```
-
-4. Iniciar docker en modo desarrollo
+4. Iniciar docker en modo desarrollo usando variables de entorno:
 ```
 docker compose -f dev.docker-compose.yml --env-file .env.development up -d
 ```
-5. Ejecutar script en modo desarrollo:
+5. Ejecutar SEED
 ```
-bun run start:dev
+http://localhost:3001/api/seed
+```
+6. Ejecutar script en modo desarrollo:
+```
+npm run start:dev
 ```
